@@ -1,0 +1,58 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor Manager
+actor Staff
+actor Partner
+actor Client
+
+rectangle System {
+    usecase "Đăng nhập quản lý" as UC_AdminLogin
+    usecase "Log in" as UC_Login
+    usecase "Đổi mật khẩu" as UC_ChangePassword
+    usecase "Log out" as UC_Logout
+    usecase "Lên hợp đồng" as UC_Contract
+    usecase "Thanh toán cho KH" as UC_PaymentClient
+    usecase "Thanh toán cho ĐT" as UC_PaymentPartner
+    usecase "Quản lý đối tác" as UC_ManagePartner
+    usecase "Quản lý MH của đối tác" as UC_ManagePartnerProducts
+    usecase "Quản lý khách hàng" as UC_ManageCustomer
+    usecase "Thống kê" as UC_Statistics
+}
+
+' Các kết nối của Manager
+Manager -- UC_AdminLogin
+Manager --|> Staff
+' Các extend từ Đăng nhập quản lý
+UC_AdminLogin <. UC_ManagePartner : <<extend>>
+UC_AdminLogin <. UC_ManagePartnerProducts : <<extend>>
+UC_AdminLogin <. UC_ManageCustomer : <<extend>>
+UC_AdminLogin <. UC_Statistics : <<extend>>
+
+' Các kết nối của Staff
+Staff -- UC_Login
+
+' Các extend từ Log in
+UC_Login <. UC_Contract : <<extend>>
+UC_Login <. UC_PaymentClient : <<extend>>
+UC_Login <. UC_PaymentPartner : <<extend>>
+UC_Login <. UC_ChangePassword : <<extend>>
+UC_Login <. UC_Logout : <<extend>>
+
+' Đổi mật khẩu cũng mở rộng từ Log in
+' UC_ChangePassword --> UC_Login : <<extend>> '
+UC_AdminLogin --|> UC_Login 
+
+' Các kết nối của Partner
+Partner -- UC_ManagePartner
+Partner -- UC_ManagePartnerProducts
+Partner -- UC_Contract
+Partner -- UC_Statistics
+
+' Các kết nối của Client
+Client -- UC_Contract
+Client -- UC_PaymentClient
+Client -- UC_ManageCustomer
+
+@enduml
